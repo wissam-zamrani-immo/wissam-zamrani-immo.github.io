@@ -53,10 +53,7 @@ details{font-size:12px;margin-top:14px;color:#555}summary{cursor:pointer;font-we
 <label for="projet">Votre projet</label><select id="projet" name="Projet" required><option value="">Choisir</option><option>Je veux vendre rapidement</option><option>Je vends dans les 6 mois</option><option>Je réfléchis, je veux connaître la valeur</option></select>
 <input type="hidden" id="source" name="Source" value="page-estimation">
 <input type="hidden" name="_subject" value="Nouvelle demande d'estimation (page web)">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_autoresponse" value="Bonjour, j'ai bien reçu votre demande d'estimation. Je vous rappelle sous 48 h. Wissam Zamrani, Propriétés Privées, 06 50 31 85 32.">
-<div class="hp" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <label class="rg"><input type="checkbox" id="rgpd" required><span>J'accepte d'être contacté(e) par Wissam Zamrani au sujet de l'estimation de mon bien.</span></label>
 <button class="go" type="submit">Recevoir mon estimation offerte</button>
 <div class="ok" id="ok" role="status"></div>
@@ -75,7 +72,7 @@ details{font-size:12px;margin-top:14px;color:#555}summary{cursor:pointer;font-we
   e.preventDefault();
   var b=f.querySelector('button.go');b.disabled=true;
   var c=new AbortController();setTimeout(function(){c.abort()},15000);
-  fetch('https://formsubmit.co/ajax/w.zamrani@proprietes-privees.com',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:c.signal})
+  fetch('https://formspree.io/f/mpproajb',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:c.signal})
    .then(function(r){if(!r.ok)throw 0;f.reset();msg('Merci ! Votre demande est bien reçue. Je vous rappelle sous 48 h.');b.disabled=false})
    .catch(function(){msg('Envoi impossible. Merci de m’appeler au 06 50 31 85 32.');b.disabled=false});
  });
