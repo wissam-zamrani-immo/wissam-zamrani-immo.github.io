@@ -74,7 +74,8 @@ details{font-size:12px;margin-top:14px;color:#555}summary{cursor:pointer;font-we
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var b=f.querySelector('button.go');b.disabled=true;
-  fetch('https://formsubmit.co/ajax/w.zamrani@proprietes-privees.com',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+  var c=new AbortController();setTimeout(function(){c.abort()},15000);
+  fetch('https://formsubmit.co/ajax/w.zamrani@proprietes-privees.com',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:c.signal})
    .then(function(r){if(!r.ok)throw 0;f.reset();msg('Merci ! Votre demande est bien reçue. Je vous rappelle sous 48 h.');b.disabled=false})
    .catch(function(){msg('Envoi impossible. Merci de m’appeler au 06 50 31 85 32.');b.disabled=false});
  });
